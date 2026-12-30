@@ -342,18 +342,25 @@ Professionally format only the education provided.
 document.getElementById("download").onclick=function(){
 window.print();
 };
-document.getElementById("upgrade").onclick = function () {
-  const upiId = "Your upi id ";
-  const amount = "399";
-  const name = "ResumeAI Pro";
+document.getElementById("upgrade").onclick = async function () {
+  try {
+    const response = await fetch(
+      "https://resume-ai-chat.kx4ran44.workers.dev/api/payment-link"
+    );
 
-  const upiLink =
-    "upi://pay?pa=" + encodeURIComponent(upiId) +
-    "&pn=" + encodeURIComponent(name) +
-    "&am=" + amount +
-    "&cu=INR";
+    if (!response.ok) {
+      throw new Error("Payment link failed");
+    }
 
-  window.location.href = upiLink;
+    const data = await response.json();
+
+    document.getElementById("paymentVerify").style.display = "block";
+    window.location.href = data.upiLink;
+
+  } catch (error) {
+    console.error(error);
+    alert("Unable to open UPI payment. Please try again.");
+  }
 };
 document.getElementById("upgrade").addEventListener("click", function () {
   document.getElementById("paymentVerify").style.display = "block";
