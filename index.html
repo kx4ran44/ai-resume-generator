@@ -84,6 +84,22 @@ button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:8px;backgr
     <button type="button" id="upgrade">
       Upgrade to Pro
     </button>
+  <div id="paymentVerify" style="display:none; margin-top:15px;">
+  <p><strong>Already paid ₹399?</strong></p>
+  <p>Enter your UPI transaction/UTR number below.</p>
+
+  <input
+    id="utr"
+    type="text"
+    placeholder="Enter UTR / Transaction ID"
+  >
+
+  <button type="button" id="submitPayment">
+    Submit Payment for Verification
+  </button>
+
+  <p id="paymentStatus"></p>
+</div>
   </div>
 </section>
 <div class="container">
@@ -338,6 +354,22 @@ document.getElementById("upgrade").onclick = function () {
     "&cu=INR";
 
   window.location.href = upiLink;
+};
+document.getElementById("upgrade").addEventListener("click", function () {
+  document.getElementById("paymentVerify").style.display = "block";
+});
+
+document.getElementById("submitPayment").onclick = function () {
+  const utr = document.getElementById("utr").value.trim();
+  const status = document.getElementById("paymentStatus");
+
+  if (utr.length < 8) {
+    status.textContent = "Please enter a valid UTR / Transaction ID.";
+    return;
+  }
+
+  status.textContent =
+    "Payment submitted for verification. Pro will be activated after payment is confirmed.";
 };
 </script>
 
