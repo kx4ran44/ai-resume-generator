@@ -154,6 +154,14 @@ button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:8px;backgr
 
 <script>
 document.getElementById("generate").onclick = async function () {
+const isPro = localStorage.getItem("resumeAIPro") === "true";
+const freeUsed = localStorage.getItem("resumeAIFreeUsed") === "true";
+
+if (!isPro && freeUsed) {
+  alert("Your free AI resume has been used. Upgrade to Pro for more generations.");
+  document.getElementById("paymentVerify").style.display = "block";
+  return;
+}
   const button = document.getElementById("generate");
 
   const name = document.getElementById("name").value.trim();
@@ -325,6 +333,9 @@ Professionally format only the education provided.
     document.getElementById("rEducation").textContent = aiEducation;
 
     document.getElementById("resume").style.display = "block";
+    if (!isPro) {
+  localStorage.setItem("resumeAIFreeUsed", "true");
+    }
     document.getElementById("download").style.display = "block";
 
     document.getElementById("resume").scrollIntoView({
